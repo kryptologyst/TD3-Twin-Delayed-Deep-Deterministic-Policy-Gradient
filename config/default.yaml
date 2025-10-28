@@ -1,0 +1,61 @@
+# TD3 Training Configuration
+
+# Environment settings
+environment: "Pendulum-v1"
+max_episodes: 1000
+max_steps_per_episode: 200
+eval_frequency: 100
+save_frequency: 500
+log_frequency: 10
+
+# Output settings
+output_dir: "outputs"
+log_level: "INFO"
+
+# TD3 hyperparameters
+td3:
+  # Network architecture
+  hidden_size: 256
+  learning_rate_actor: 1e-4
+  learning_rate_critic: 1e-3
+  
+  # Training parameters
+  batch_size: 100
+  buffer_size: 1000000
+  gamma: 0.99
+  tau: 0.005
+  
+  # TD3 specific parameters
+  policy_noise: 0.2
+  noise_clip: 0.5
+  policy_delay: 2
+  exploration_noise: 0.1
+  
+  # Training schedule
+  warmup_steps: 1000
+
+# Available environments and their settings
+environments:
+  Pendulum-v1:
+    type: continuous
+    max_action: 2.0
+    max_steps: 200
+    description: "Inverted pendulum swing-up task"
+  
+  MountainCarContinuous-v0:
+    type: continuous
+    max_action: 1.0
+    max_steps: 1000
+    description: "Continuous mountain car task"
+  
+  LunarLanderContinuous-v2:
+    type: continuous
+    max_action: 1.0
+    max_steps: 1000
+    description: "Continuous lunar lander task"
+  
+  BipedalWalker-v3:
+    type: continuous
+    max_action: 1.0
+    max_steps: 1600
+    description: "Bipedal walker task"
